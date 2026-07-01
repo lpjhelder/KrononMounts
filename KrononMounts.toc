@@ -1,0 +1,16 @@
+## Interface: 120007
+## Title: KrononMounts
+## Notes: Native Mount Journal enhanced — filter by expansion and see each mount's rarity.
+## Notes-ptBR: Aba de Montarias nativa turbinada — filtre por expansão e veja a raridade de cada montaria.
+## Notes-esES: Pestaña de Monturas nativa mejorada — filtra por expansión y ve la rareza de cada montura.
+## Author: Kronon
+## Category: Kronon
+## Version: 0.1.0
+## SavedVariables: KrononMountsDB
+## OptionalDeps: KrononLib
+## IconTexture: Interface\AddOns\KrononMounts\Media\KrononLogo.tga
+# X-Curse-Project-ID: 0000000
+
+Core.lua
+Rarity.lua
+Journal.lua
