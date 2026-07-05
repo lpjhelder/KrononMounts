@@ -5,7 +5,7 @@
 ## Notes-esES: Pestaña de Monturas nativa mejorada — filtra por expansión y ve la rareza de cada montura.
 ## Author: Kronon
 ## Category: Kronon
-## Version: 0.1.0
+## Version: 0.2.0
 ## SavedVariables: KrononMountsDB
 ## OptionalDeps: KrononLib
 ## IconTexture: Interface\AddOns\KrononMounts\Media\KrononLogo.tga

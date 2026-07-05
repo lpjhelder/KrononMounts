@@ -1,5 +1,28 @@
 # KrononMounts — Changelog
 
+## 0.2.0
+
+**Português**
+
+- **Novo — Ordenar montarias:** o seletor agora tem uma seção **Ordenar** com **Por raridade** (as mais raras no topo) e **Por expansão** (agrupa as montarias da mesma expansão em sequência).
+- **Melhorado — UI unificada:** o filtro de expansão e a ordenação viraram um **único seletor** com duas seções, ocupando menos espaço na aba.
+- **Corrigido — Posição do seletor:** movido para não sobrepor mais o retrato/nome da montaria.
+- **Corrigido — Persistência:** o filtro e a ordenação escolhidos agora são lembrados de forma confiável entre sessões.
+
+**English**
+
+- **New — Sort mounts:** the selector now has a **Sort** section with **By rarity** (rarest on top) and **By expansion** (groups mounts from the same expansion together).
+- **Improved — Unified UI:** the expansion filter and sorting are now a **single selector** with two sections, taking less space on the tab.
+- **Fixed — Selector position:** moved so it no longer overlaps the mount portrait/name.
+- **Fixed — Persistence:** your chosen filter and sort are now reliably remembered between sessions.
+
+**Español**
+
+- **Nuevo — Ordenar monturas:** el selector ahora tiene una sección **Ordenar** con **Por rareza** (las más raras arriba) y **Por expansión** (agrupa las monturas de la misma expansión).
+- **Mejorado — UI unificada:** el filtro de expansión y el orden ahora son un **único selector** con dos secciones, ocupando menos espacio en la pestaña.
+- **Corregido — Posición del selector:** movido para no superponerse al retrato/nombre de la montura.
+- **Corregido — Persistencia:** el filtro y el orden elegidos ahora se recuerdan de forma fiable entre sesiones.
+
 ## 0.1.0
 
 **Português**

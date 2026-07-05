@@ -8,7 +8,7 @@
 
 local ADDON, KM = ...
 
-KM.version = "0.1.0"
+KM.version = "0.2.0"
 
 -- ===========================================================================
 -- i18n (PT/EN/ES). Nomes de expansão ficam nos títulos oficiais (nomes próprios)
@@ -32,28 +32,40 @@ KM.EXP_NAMES = EXP_NAMES
 KM.EXP_MIN, KM.EXP_MAX = 0, 11
 
 local EN = {
-  DD_ALL      = "All expansions",
-  DD_LABEL    = "Expansion",
-  DD_UNKNOWN  = "Unknown",
-  RARITY_TT   = "%s%% of Data for Azeroth collectors have this mount",
-  RARITY_NONE = "Rarity: no data",
-  SLASH_INFO  = "enhances the native Mount Journal — expansion filter + rarity %% per mount.",
+  DD_ALL         = "All expansions",
+  DD_LABEL       = "Expansion",
+  DD_UNKNOWN     = "Unknown",
+  RARITY_TT      = "%s%% of Data for Azeroth collectors have this mount",
+  RARITY_NONE    = "Rarity: no data",
+  SLASH_INFO     = "enhances the native Mount Journal — expansion filter + rarity %% per mount.",
+  SORT_LABEL     = "Sort",
+  SORT_DEFAULT   = "Default",
+  SORT_RARITY    = "By rarity",
+  SORT_EXPANSION = "By expansion",
 }
 local PT = {
-  DD_ALL      = "Todas as expansões",
-  DD_LABEL    = "Expansão",
-  DD_UNKNOWN  = "Desconhecida",
-  RARITY_TT   = "%s%% dos colecionadores do Data for Azeroth têm esta montaria",
-  RARITY_NONE = "Raridade: sem dado",
-  SLASH_INFO  = "turbina a aba de Montarias nativa — filtro por expansão + %% de raridade por montaria.",
+  DD_ALL         = "Todas as expansões",
+  DD_LABEL       = "Expansão",
+  DD_UNKNOWN     = "Desconhecida",
+  RARITY_TT      = "%s%% dos colecionadores do Data for Azeroth têm esta montaria",
+  RARITY_NONE    = "Raridade: sem dado",
+  SLASH_INFO     = "turbina a aba de Montarias nativa — filtro por expansão + %% de raridade por montaria.",
+  SORT_LABEL     = "Ordenar",
+  SORT_DEFAULT   = "Padrão",
+  SORT_RARITY    = "Por raridade",
+  SORT_EXPANSION = "Por expansão",
 }
 local ES = {
-  DD_ALL      = "Todas las expansiones",
-  DD_LABEL    = "Expansión",
-  DD_UNKNOWN  = "Desconocida",
-  RARITY_TT   = "%s%% de los coleccionistas de Data for Azeroth tienen esta montura",
-  RARITY_NONE = "Rareza: sin datos",
-  SLASH_INFO  = "mejora la pestaña de Monturas nativa — filtro por expansión + %% de rareza por montura.",
+  DD_ALL         = "Todas las expansiones",
+  DD_LABEL       = "Expansión",
+  DD_UNKNOWN     = "Desconocida",
+  RARITY_TT      = "%s%% de los coleccionistas de Data for Azeroth tienen esta montura",
+  RARITY_NONE    = "Rareza: sin datos",
+  SLASH_INFO     = "mejora la pestaña de Monturas nativa — filtro por expansión + %% de rareza por montura.",
+  SORT_LABEL     = "Ordenar",
+  SORT_DEFAULT   = "Predeterminado",
+  SORT_RARITY    = "Por rareza",
+  SORT_EXPANSION = "Por expansión",
 }
 local loc = GetLocale()
 local L = EN
@@ -184,7 +196,16 @@ ev:SetScript("OnEvent", function(_, _, name)
   if name == ADDON then
     KrononMountsDB = KrononMountsDB or {}
     KM.db = KrononMountsDB
-    if type(KM.db.expansion) ~= "number" and KM.db.expansion ~= nil then KM.db.expansion = nil end
+    -- valida expansão: rejeita não-número E número fora de 0..11 (EXP_NAMES cobre a faixa)
+    if KM.db.expansion ~= nil and not EXP_NAMES[KM.db.expansion] then KM.db.expansion = nil end
+    if KM.db.sort ~= "rarity" and KM.db.sort ~= "expansion" then KM.db.sort = "default" end
+    -- Se o Journal já foi hookado ANTES do db existir (ex.: Blizzard_Collections
+    -- pré-carregado no momento em que o KrononMounts carrega), re-aplica agora o
+    -- filtro/ordenação salvos — senão ficariam silenciosamente ignorados na sessão.
+    if KM._journalHooked then
+      if KM.SelectExpansion then KM.SelectExpansion(KM.db.expansion) end
+      if KM.SelectSort then KM.SelectSort(KM.db.sort) end
+    end
     ev:UnregisterEvent("ADDON_LOADED")
   end
 end)
